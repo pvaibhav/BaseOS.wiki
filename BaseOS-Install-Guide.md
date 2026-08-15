@@ -53,6 +53,10 @@ A: If you followed the steps for 1-card setup, make sure you don't have anything
 
 If you followed the steps for 2-card setup, did you forget to plug that into the 2nd SD slot? If yes then you did something wrong... try again.
 
+### Q: Does the SD card speed matter?
+
+A: For 2-card setups, it doesn't matter much. Use any old card you have. Startup may take 1-2 sec longer but your NextUI will run fast from the 2nd card. For 1-card setups, it's best to use a fast "A2" class SD Card from a reputable manufacturer.
+
 ### Q: How do I switch between 1-card and 2-card setups?
 
 A: BaseOS supports both 2 card and 1 card setups without requiring any reinstall:
