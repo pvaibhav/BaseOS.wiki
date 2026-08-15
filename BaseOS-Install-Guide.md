@@ -7,7 +7,7 @@
 
 If this is the first time you are installing BaseOS, do this:
 
-1. [Download](https://github.com/pvaibhav/BaseOS/releases) the correct BaseOS image for your device and unzip it. You will get an `.img` file about 1.5GB in size.
+1. [Download](https://github.com/pvaibhav/BaseOS/releases/tag/v1.1.0) the correct BaseOS image for your device and unzip it. You will get an `.img` file about 1.5GB in size.
 2. Use RPI Imager to burn the image to an empty SD card.
    1. Go to "OS", then scroll down and click **Use Custom**.
    2. Select the `.img` file you downloaded and click **Next**.
