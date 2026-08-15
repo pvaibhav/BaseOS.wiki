@@ -3,7 +3,7 @@
 1. An SD card of 4GB or larger size
 2. A disk image flashing tool, e.g. [Raspberry Pi Imager](https://www.raspberrypi.com/software/) or if you're on the latest macOS, you can use my very simple drag-n-drop [Flash Tool](https://github.com/pvaibhav/FlashTool/)
 
-## How to install
+## How to install BaseOS?
 
 If this is the first time you are installing BaseOS, do this:
 
