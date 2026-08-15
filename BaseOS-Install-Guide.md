@@ -51,7 +51,7 @@ BaseOS will then boot up, install NextUI and launch it.
 
 A: If you followed the steps for 1-card setup, make sure you don't have anything plugged into the 2nd SD slot. Otherwise BaseOS will try to find NextUI on the 2nd card. Remove it and restart your handheld.
 
-If you followed the steps for 2-card setup, did you forget to plug that into the 2nd SD slot? If yes then you did something wrong... try again.
+If you followed the steps for 2-card setup, did you forget to plug that into the 2nd SD slot? If it's plugged in, then you did something wrong... try again.
 
 ### Q: Does the SD card speed matter?
 
