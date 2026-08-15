@@ -74,6 +74,26 @@ Make sure you don't have anything in the 2nd SD slot otherwise BaseOS will prefe
 
 A: Just as above, copy your `BASEOS` partition contents to a newly formatted SD card.
 
+### Q: Can I run both BaseOS and NextUI from my stock OS card?
+
+A: No, you can't run all 3 from the same card. You need a new card for BaseOS+NextUI. Of course you can erase your stock OS card fully and reuse that.
+
+### Q: Can I use the NextUI card I use with BaseOS, also with stock OS?
+
+A: Yes.
+
+### Q: Can I use the NextUI card I use with stock OS also with BaseOS?
+
+A: Yes.
+
+### Q: Can I use the same NextUI card I use with my Anbernics also on my TrimUI devices?
+
+A: This is not related to BaseOS, but yes you can.
+
+### Q: Can I use the same NextUI card I use with my TrimUI device also on Anbernic?
+
+A: This is not related to BaseOS, but yes you can as long as it's the h700 version of NextUI. Currently official download of NextUI doesn't support Anbernic, but the Anbernic download of NextUI supports TrimUI.
+
 ## How to update BaseOS
 
 BaseOS is stable and updates are infrequent. But when I do release a new update, you don't need to reflash your card to install the update. Follow this:
