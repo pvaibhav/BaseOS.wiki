@@ -7,7 +7,7 @@
 
 If this is the first time you are installing BaseOS, do this:
 
-1. [Download](https://github.com/pvaibhav/BaseOS/releases/tag/v1.1.0) the correct BaseOS image for your device and unzip it. You will get an `.img` file about 1.5GB in size.
+1. [Download the latest BaseOS release](https://github.com/pvaibhav/BaseOS/releases/latest), choose the `.img.zip` for your device and unzip it. You will get an `.img` file about 1.5GB in size.
 2. Use RPI Imager to burn the image to an empty SD card.
    1. Go to "OS", then scroll down and click **Use Custom**.
    2. Select the `.img` file you downloaded and click **Next**.
@@ -18,69 +18,95 @@ BaseOS will boot up and expand to fill your SD card.
 
 Once it shows **ADD FRONTEND TO SD CARD**, you are done with step 1.
 
-Now it's time to install NextUI.
+Now choose your frontend: [NextUI](#how-to-install-nextui), [spruceOS](#how-to-install-spruceos), or [Slot](#how-to-install-slot).
 
-## How to install NextUI?
+## Choose a 1-card or 2-card setup
 
-First decide if you want to run everything from 1 card, or put NextUI on a 2nd SD card.
-
-The two card setup is better because you can move your NextUI card between devices. If you don't care about that, feel free to install both on the same card.
-
-You can always change your mind later and switch from 1-card to 2-card setup and vice versa. It's all flexible.
+BaseOS stays in the 1st SD slot (TF1). Your frontend, games and saves can live on that same card or on a separate card in the 2nd SD slot (TF2).
 
 ### 2-card setup
 
-Just install NextUI on the 2nd SD card by unzipping the NextUI zip directly to the SD Card. See the [NextUI install guide for Anbernic](https://github.com/pvaibhav/NextUI/wiki/NextUI-for-Anbernic-H700-handhelds#steps) for details.
+Keep BaseOS on TF1 and use a separate FAT32-formatted TF2 card for each frontend. With the handheld powered off, you can swap between NextUI, spruceOS and Slot cards in TF2 while keeping the same BaseOS card in TF1.
 
-Insert this into the 2nd SD slot (usually on the right side) and power on (with BaseOS card in the 1st SD slot).
-
-BaseOS will recognise that SD slot 2 has NextUI, and begin installing it. It takes about 1 minute, please be patient. Once done, it will launch NextUI. You're done, enjoy!
+Follow your chosen frontend's instructions below, copying its files to the root of the TF2 card. Safely eject it, insert both cards into the handheld and power on.
 
 ### 1-card setup
 
 1. After the first boot reaches **ADD FRONTEND TO SD CARD**, power off your device by holding the POWER button.
-2. Plug the SD card into your computer. You will see a `BASEOS` volume appear on your computer. This will be your NextUI partition.
-3. Unzip NextUI (h700 version) to *this* partition. If you want, you can also copy your Roms and Bios now.
-4. Eject the SD card and plug it back into your handheld and power it on.
+2. Plug the BaseOS card into your computer. You will see a `BASEOS` volume.
+3. Follow your chosen frontend's instructions below, copying its files to the root of that volume. Do not format or reflash the card.
+4. Safely eject the card, put it back in TF1 and power on. Leave TF2 empty.
 
-BaseOS will then boot up, install NextUI and launch it.
+**A usable TF2 card takes priority**, even if your frontend is installed on TF1. Choose one frontend per card.
+
+## How to install NextUI?
+
+1. Download the H700 version linked in the [NextUI install guide for Anbernic](https://github.com/pvaibhav/NextUI/wiki/NextUI-for-Anbernic-H700-handhelds#steps).
+2. Extract the downloaded package to your frontend card: TF2 for a 2-card setup, or the `BASEOS` volume for a 1-card setup. Include hidden files and folders, and leave the enclosed `MinUI.zip` zipped.
+3. Safely eject the card, put it back in the handheld and power on.
+
+BaseOS runs the NextUI installer and then launches NextUI. The first installation takes about a minute.
+
+## How to install spruceOS?
+
+1. [Download the latest spruceOS release](https://github.com/spruceUI/spruceOS/releases/latest). Choose the full `spruceV<version>.7z` package, not the smaller OTA update package.
+2. Extract it on your computer using 7-Zip or a compatible archive tool.
+3. Copy **all extracted contents**, including hidden folders such as `.system` and `.tmp_update`, to the root of your frontend card: TF2 for a 2-card setup, or the `BASEOS` volume for a 1-card setup.
+4. Safely eject the card, put it back in the handheld and power on. BaseOS launches spruceOS.
+
+Do not copy spruceOS over an existing NextUI installation: they use the same launcher path. Use a separate frontend card when switching between them.
+
+See the [spruceOS installation guide](https://github.com/spruceUI/spruceOS/wiki/01.-Installation-Instructions) for more details. If using its installer app, use a separate TF2 card; do not let it format your existing BaseOS TF1 card.
+
+## How to install Slot?
+
+Slot is a GBA frontend designed for the Anbernic RG SP. BaseOS now starts Slot natively, so AGS-102 is optional. You are welcome to keep using AGS-102 or choose BaseOS, whichever you prefer. With BaseOS in TF1, you also have the flexibility to swap your Slot card in TF2 for a NextUI or spruceOS card while keeping TF1 unchanged. Power off the handheld before swapping cards.
+
+1. [Download the latest Slot release](https://github.com/BrandonKowalski/slot/releases/latest). Choose `slot-<version>-h700.zip`.
+2. Extract it on your computer, then copy the **contents** of the extracted `slot-<version>` folder to the root of your frontend card. You should have `System/slot` directly on the card, alongside the other folders from the release.
+3. Put your GBA games in `Games/`. If you have a GBA BIOS, put it in `BIOS/` as `gba_bios.bin`.
+4. Safely eject the card, put it back in the handheld and power on. BaseOS launches Slot directly; there is no installation step on the handheld.
+
+Use a card without a NextUI or spruceOS installation. Their launcher takes priority over Slot, and pending NextUI installers run before frontend selection.
+
+To update Slot, replace `System/` with that folder from a newer release. See the [Slot user guide](https://slot.kowalski.io) for controls and features.
 
 ## Frequently Asked Questions (FAQ)
 
 ### Q: I followed all the steps but BaseOS still says "ADD FRONTEND TO SD CARD"
 
-A: If you followed the steps for 1-card setup, make sure you don't have anything plugged into the 2nd SD slot. Otherwise BaseOS will try to find NextUI on the 2nd card. Remove it and restart your handheld.
+A: If you followed the steps for 1-card setup, make sure you don't have anything plugged into the 2nd SD slot. Otherwise BaseOS will try to find your frontend on the 2nd card. Remove it and restart your handheld.
 
-If you followed the steps for 2-card setup, did you forget to plug that into the 2nd SD slot? If it's plugged in, then you did something wrong... try again.
+For a 2-card setup, make sure your frontend card is in TF2. Check that you copied the extracted contents to the card root, rather than putting everything inside an extra folder. Include hidden files and folders.
 
 ### Q: Does the SD card speed matter?
 
-A: For 2-card setups, it doesn't matter much. Use any old card you have. Startup may take 1-2 sec longer but your NextUI will run fast from the 2nd card. For 1-card setups, it's best to use a fast "A2" class SD Card from a reputable manufacturer.
+A: For 2-card setups, it doesn't matter much. Use any old card you have. Startup may take 1-2 sec longer but your frontend and games run from the 2nd card. For 1-card setups, it's best to use a fast "A2" class SD Card from a reputable manufacturer.
 
 ### Q: How do I switch between 1-card and 2-card setups?
 
 A: BaseOS supports both 2 card and 1 card setups without requiring any reinstall:
 
-* If you plug a card in slot 2, it will start NextUI from there.
-* If you don't plug anything, it will start NextUI from the 1st card (`BASEOS` partition).
+* If you plug a card in slot 2, it will start your frontend from there.
+* If you don't plug anything, it will start your frontend from the 1st card (`BASEOS` partition).
 
 ### Q: I did 2-card setup but now I want to move it to a single SD card, how to do that?
 
-A: Duplicate your NextUI setup to the BaseOS card.
+A: Copy your frontend setup to the BaseOS card.
 
 1. Plug your BaseOS card into your computer, you will see a `BASEOS` partition appear.
-2. Copy your entire NextUI card to this `BASEOS` partition. Make sure you also copy all hidden files and folders.
+2. Copy your entire frontend card to this `BASEOS` partition. Make sure you also copy all hidden files and folders.
 3. Eject the BaseOS card, plug into your handheld and power it on.
 
 Make sure you don't have anything in the 2nd SD slot otherwise BaseOS will prefer that.
 
 ### Q: I did a 1-card setup but now I want to move to 2-card setup.
 
-A: Just as above, copy your `BASEOS` partition contents to a newly formatted SD card.
+A: Just as above, copy your `BASEOS` partition contents, including hidden files and folders, to a FAT32-formatted TF2 card.
 
-### Q: Can I run both BaseOS and NextUI from my stock OS card?
+### Q: Can I run BaseOS and my frontend from my stock OS card?
 
-A: No, you can't run all 3 from the same card. You need a new card for BaseOS+NextUI. Of course you can erase your stock OS card fully and reuse that.
+A: BaseOS replaces the stock OS on TF1. Use a separate card, or back up and erase the stock OS card before flashing BaseOS onto it. You can then add your frontend to the visible `BASEOS` volume.
 
 ### Q: Can I use the NextUI card I use with BaseOS, also with stock OS?
 
@@ -102,10 +128,10 @@ A: This is not related to BaseOS, but yes you can as long as it's the h700 versi
 
 BaseOS is stable and updates are infrequent. But when I do release a new update, you don't need to reflash your card to install the update. Follow this:
 
-1. [Download](https://github.com/pvaibhav/BaseOS/releases) the `.bosupd` file for your
+1. [Download the latest BaseOS release](https://github.com/pvaibhav/BaseOS/releases/latest) and choose the `.bosupd` file for your
    device from the new release.
 2. Copy it onto the card your handheld reads — the `BASEOS` volume on a one-card
-   setup, or your NextUI card on a two-card setup. Put it directly on the card root folder.
+   setup, or your frontend card on a two-card setup. Put it directly on the card root folder.
 3. Power the handheld on.
 
 It shows **UPDATING SYSTEM** for about a minute, then restarts into the new version.
