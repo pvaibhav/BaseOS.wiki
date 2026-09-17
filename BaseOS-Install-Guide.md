@@ -142,7 +142,7 @@ No. Updates are safe.
 
 Your ROMs, saves, BIOS and settings are not touched. The update is also atomic, meaning a bad download cannot leave you with a handheld that won't start. If the new version fails to start, BaseOS returns to the previous one by itself.
 
-Ideally you will delete the `.bosupd` file after successful update. But you can leave it on the card. Anything older than the version you are running is ignored.
+BaseOS automatically deletes the applied `.bosupd` file after the update is verified and committed. Skipped or rejected update files remain on the card.
 
 If you copied an update and nothing happened, ask the handheld why over SSH:
 
