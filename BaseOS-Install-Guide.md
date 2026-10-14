@@ -1,25 +1,13 @@
-## Faster startup with each round of improvements
+## Faster startup with each release
 
-BaseOS startup has fallen from about **3 seconds to 1.35 seconds** after the
-kernel starts.
+![Total BaseOS startup time across releases, from about 6.7 seconds to 4.1 seconds](https://raw.githubusercontent.com/pvaibhav/BaseOS/main/assets/boot-times.svg)
 
-Reported BaseOS startup time after the kernel starts:
+Includes kernel loading. Frontend loading comes on top.
 
-| Release | Time to start the frontend |
-| --- | ---: |
-| v1.0.0 | ~3.0 s |
-| v1.1.0 | ~3.0 s |
-| v1.2.0 | ~2.25 s |
-| v1.2.1 | ~2.25 s |
-| v1.3.0 | ~2.2 s |
-| v1.4.0 | ~1.35 s |
+v1.4.0 also loads **NextUI about 0.7 seconds faster** and **Slot about
+0.3 seconds faster**.
 
-These figures exclude kernel loading and the frontend's own startup. Devices
-and SD cards affect the times.
-
-Version 1.4.0 also reduces loading before and after that point. Slot's menu
-appeared about **2 seconds sooner** than v1.3.0 in recorded RG40XX V and
-RG34XX SP restart tests. Update below to get the improvements without reflashing.
+Update below to get the improvements without reflashing your card.
 
 ## What you need
 
