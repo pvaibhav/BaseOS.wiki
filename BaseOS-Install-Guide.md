@@ -1,14 +1,3 @@
-## Faster startup with each release
-
-![Total BaseOS startup time across releases, from about 6.7 seconds to 4.1 seconds](https://raw.githubusercontent.com/pvaibhav/BaseOS/main/assets/boot-times.svg)
-
-Includes kernel loading. Frontend loading comes on top.
-
-v1.4.0 also loads **NextUI about 0.7 seconds faster** and **Slot about
-0.3 seconds faster**.
-
-Update below to get the improvements without reflashing your card.
-
 ## What you need
 
 1. An SD card of 4GB or larger size
