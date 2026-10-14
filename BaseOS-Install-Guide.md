@@ -1,3 +1,13 @@
+## Faster startup in v1.4.0
+
+BaseOS starts the system faster and reads less from the card while your
+frontend loads. Recorded RG SP restart tests reached the frontend in about
+**4.1 seconds**, down from **5.7 seconds in v1.3.0**. Slot's menu appeared
+about **2 seconds sooner** on RG40XX V and RG34XX SP.
+
+Your frontend and SD card affect the total startup time. Install the update
+below to get the improvements without reflashing your card.
+
 ## What you need
 
 1. An SD card of 4GB or larger size
@@ -136,11 +146,16 @@ BaseOS is stable and updates are infrequent. But when I do release a new update,
 
 It shows **UPDATING SYSTEM** for about a minute, then restarts into the new version.
 
+Keep power connected during the v1.4.0 update. It includes a one-time startup
+optimisation. Let it finish without switching off; the faster boot takes effect
+on the next restart.
+
 ### Will I lose any data when updating?
 
-No. Updates are safe.
-
-Your ROMs, saves, BIOS and settings are not touched. The update is also atomic, meaning a bad download cannot leave you with a handheld that won't start. If the new version fails to start, BaseOS returns to the previous one by itself.
+No. Your ROMs, saves, BIOS and settings stay in place. BaseOS checks the
+download before installing it and keeps the previous system slot for recovery.
+The v1.4.0 optimisation also updates shared boot files, so keep power connected
+until it finishes.
 
 BaseOS automatically deletes the applied `.bosupd` file after the update is verified and committed. Skipped or rejected update files remain on the card.
 
