@@ -1,12 +1,25 @@
-## Faster startup in v1.4.0
+## Faster startup with each round of improvements
 
-BaseOS starts the system faster and reads less from the card while your
-frontend loads. Recorded RG SP restart tests reached the frontend in about
-**4.1 seconds**, down from **5.7 seconds in v1.3.0**. Slot's menu appeared
-about **2 seconds sooner** on RG40XX V and RG34XX SP.
+BaseOS startup has fallen from about **3 seconds to 1.35 seconds** after the
+kernel starts.
 
-Your frontend and SD card affect the total startup time. Install the update
-below to get the improvements without reflashing your card.
+Reported BaseOS startup time after the kernel starts:
+
+| Release | Time to start the frontend |
+| --- | ---: |
+| v1.0.0 | ~3.0 s |
+| v1.1.0 | ~3.0 s |
+| v1.2.0 | ~2.25 s |
+| v1.2.1 | ~2.25 s |
+| v1.3.0 | ~2.2 s |
+| v1.4.0 | ~1.35 s |
+
+These figures exclude kernel loading and the frontend's own startup. Devices
+and SD cards affect the times.
+
+Version 1.4.0 also reduces loading before and after that point. Slot's menu
+appeared about **2 seconds sooner** than v1.3.0 in recorded RG40XX V and
+RG34XX SP restart tests. Update below to get the improvements without reflashing.
 
 ## What you need
 
