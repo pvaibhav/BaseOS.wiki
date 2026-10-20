@@ -88,6 +88,10 @@ For a one-card setup, leave TF2 empty. For a two-card setup, put the frontend ca
 
 Check that you copied the frontend's files directly to the card root, not inside an extra release folder. Include hidden files and folders. For NextUI, confirm `MinUI.zip` is still zipped at the card root.
 
+### Q: My device still doesn't use the new boot method. What should I send?
+
+Send us the `baseos-boot.log` file from the root of your frontend card. Its "Loader:" lines say which boot method your device used and why.
+
 ### Q: Does the SD card speed matter?
 
 Yes, even with two cards. BaseOS loads from TF1, and your frontend and games load from the selected frontend card. Use reliable cards with enough space; a slow or failing card can delay startup and game loading.
