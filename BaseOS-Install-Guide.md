@@ -45,7 +45,7 @@ A usable TF2 card takes priority over TF1's `BASEOS` volume. In every step below
 3. Copy its contents directly to the root of your frontend card. Keep the enclosed **`MinUI.zip` zipped**.
 4. Safely eject the card, insert it into the handheld and power on.
 
-BaseOS runs the installer and starts NextUI. Let installation finish without switching off; if the handheld shuts down afterwards, power it on again.
+BaseOS runs the installer and starts NextUI. Let installation finish without switching off. If the handheld shuts down afterwards, power it on again.
 
 On BaseOS, skip the stock-OS `dmenu.bin` and theme changes in the [official NextUI installation guide](https://nextui.loveretro.games/getting-started/installation/). Do not reformat an existing BaseOS TF1 card.
 
@@ -70,7 +70,7 @@ Use a separate frontend card rather than copying spruceOS over NextUI or Slot. F
 
 ## How to install Slot?
 
-Slot plays Game Boy, Game Boy Color and Game Boy Advance games. Check its [supported devices](https://github.com/BrandonKowalski/slot#supported-devices). BaseOS starts it directly; you do not need to flash AGS-102 onto your BaseOS card.
+Slot plays Game Boy, Game Boy Color and Game Boy Advance games. Check its [supported devices](https://github.com/BrandonKowalski/slot#supported-devices). BaseOS starts it directly, so you do not need to flash AGS-102 onto your BaseOS card.
 
 1. [Download the latest Slot release](https://github.com/BrandonKowalski/slot/releases/latest). Choose `slot-<version>-h700.zip`.
 2. Extract it, then copy the **contents** of the extracted `slot-<version>` folder to your frontend card's root. The card should contain `System/slot`, alongside `Games/`, `BIOS/` and the release's other folders.
@@ -80,7 +80,7 @@ Slot plays Game Boy, Game Boy Color and Game Boy Advance games. Check its [suppo
 
 To update Slot, replace `System/` with that folder from the new release. Keep your games, saves and configuration folders. See the [current Slot guide](https://slot-cfw.fyi) for controls and features.
 
-## Frequently Asked Questions (FAQ)
+## Frequently asked questions (FAQ)
 
 ### Q: I followed all the steps but BaseOS still says "ADD FRONTEND TO SD CARD"
 
@@ -94,7 +94,7 @@ Send us the `baseos-boot.log` file from the root of your frontend card. Its "Loa
 
 ### Q: Does the SD card speed matter?
 
-Yes, even with two cards. BaseOS loads from TF1, and your frontend and games load from the selected frontend card. Use reliable cards with enough space; a slow or failing card can delay startup and game loading.
+Yes, even with two cards. BaseOS loads from TF1, and your frontend and games load from the selected frontend card. Use reliable cards with enough space. A slow or failing card can delay startup and game loading.
 
 ### Q: How do I switch between 1-card and 2-card setups?
 
@@ -125,7 +125,7 @@ You do not need to reflash your card for an update.
 2. Copy it to the root of your frontend card: TF2 in a two-card setup, or the `BASEOS` volume on TF1 in a one-card setup.
 3. Safely eject the card, put it back in the handheld and restart.
 
-BaseOS shows **UPDATING SYSTEM** and restarts into the new version. Keep power connected during the v1.4.0 update, which includes a one-time startup optimisation. Let it finish without switching off; the faster boot takes effect on the next restart.
+BaseOS shows **UPDATING SYSTEM** and restarts into the new version. Keep power connected during the v1.4.0 update, which includes a one-time startup optimisation. Let it finish without switching off. The faster boot takes effect on the next restart.
 
 ### Will I lose any data when updating?
 
