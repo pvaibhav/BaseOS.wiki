@@ -72,6 +72,8 @@ Use a separate frontend card rather than copying spruceOS over NextUI or Slot. F
 
 Slot plays Game Boy, Game Boy Color and Game Boy Advance games. Check its [supported devices](https://github.com/BrandonKowalski/slot#supported-devices). BaseOS starts it directly, so you do not need to flash AGS-102 onto your BaseOS card.
 
+For RetroAchievements, cheats and a few extra goodies, try [my Slot fork](https://github.com/pvaibhav/slot).
+
 1. [Download the latest Slot release](https://github.com/BrandonKowalski/slot/releases/latest). Choose `slot-<version>-h700.zip`.
 2. Extract it, then copy the **contents** of the extracted `slot-<version>` folder to your frontend card's root. The card should contain `System/slot`, alongside `Games/`, `BIOS/` and the release's other folders.
 3. Put unzipped games in `Games/GB/`, `Games/GBC/` or `Games/GBA/`. Slot does not read zipped ROMs.
@@ -91,6 +93,10 @@ Check that you copied the frontend's files directly to the card root, not inside
 ### Q: My device still doesn't use the new boot method. What should I send?
 
 Send us the `baseos-boot.log` file from the root of your frontend card. Its "Loader:" lines say which boot method your device used and why.
+
+### Q: I have a fast card and a slow card. Which one should I use for BaseOS?
+
+Put BaseOS on the slow card in TF1. Use the fast card in TF2 for your frontend, games and saves.
 
 ### Q: Does the SD card speed matter?
 
