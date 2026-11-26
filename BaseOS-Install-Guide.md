@@ -131,7 +131,7 @@ You do not need to reflash your card for an update.
 2. Copy it to the root of your frontend card: TF2 in a two-card setup, or the `BASEOS` volume on TF1 in a one-card setup.
 3. Safely eject the card, put it back in the handheld and restart.
 
-BaseOS shows **UPDATING SYSTEM** and restarts into the new version. Keep power connected during the v1.4.0 update, which includes a one-time startup optimisation. Let it finish without switching off. The faster boot takes effect on the next restart.
+BaseOS shows **UPDATING SYSTEM** and restarts into the new version. Keep power connected during the v1.4.0 update, which includes a one-time startup optimisation, and let it finish without switching off. From v1.5.2 onward (including v1.6.0-pre), the fast boot method installs at any battery level on the first start after updating (showing **SPEEDING UP BOOT**), and takes effect on the next restart.
 
 ### Will I lose any data when updating?
 
