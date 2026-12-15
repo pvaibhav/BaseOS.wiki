@@ -131,15 +131,17 @@ You do not need to reflash your card for an update.
 2. Copy it to the root of your frontend card: TF2 in a two-card setup, or the `BASEOS` volume on TF1 in a one-card setup.
 3. Safely eject the card, put it back in the handheld and restart.
 
-BaseOS shows **UPDATING SYSTEM** and restarts into the new version. Keep power connected during the v1.4.0 update, which includes a one-time startup optimisation, and let it finish without switching off. From v1.5.2 onward (including v1.6.0-pre), the fast boot method installs at any battery level on the first start after updating (showing **SPEEDING UP BOOT**), and takes effect on the next restart.
+BaseOS shows **UPDATING SYSTEM** and restarts into the new version. If your card is updating from before v1.4.0, keep power connected (or at least 50% battery) while it runs its one-time startup optimisation (**OPTIMISING STARTUP: KEEP POWER ON**) and let it finish without switching off. Once that earlier startup optimisation is complete, the fast boot method (v1.5.2 onward, including v1.6.0-pre) installs at any battery level on the first start after updating (showing **SPEEDING UP BOOT**), and takes effect on the next restart. If the earlier optimisation is waiting for power, connect the charger and restart.
+
+If an update changes the fast boot loader itself, the handheld may pause briefly and restart once automatically on its way to installing the new loader. Just let it finish. If you ever see **BOOT UPDATE FAILED: KEEP POWER ON**, leave the handheld powered on and connected to power rather than resetting it.
 
 ### Will I lose any data when updating?
 
-Your ROMs, saves, BIOS and settings stay in place. BaseOS checks the download before installing it and keeps the previous system slot for recovery. The v1.4.0 optimisation also updates shared boot files, so keep power connected until it finishes.
+Your ROMs, saves, BIOS and settings stay in place. BaseOS verifies the new system after writing it to the spare slot and before switching slots, and keeps the previous system slot for recovery. Because both system slots share the boot files, keep power connected while those files are being updated.
 
-BaseOS deletes the applied `.bosupd` after confirming the update. Skipped or rejected files remain on the card.
+Current versions delete the applied `.bosupd` automatically before restarting; older versions may leave it on the card until the new system confirms the update. Skipped or rejected files remain on the card.
 
-If nothing happens, check the update status over SSH:
+If nothing happens, check `baseos-boot.log` at the root of your frontend card, or run this over SSH or adb to see why a file was skipped or rejected:
 
 ```sh
 baseos-update status
