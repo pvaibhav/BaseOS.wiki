@@ -31,11 +31,15 @@ The tool pauses your running frontend and captures all button presses so nothing
 
 Press **A** on the handheld or **y** in the terminal on the intro screen to begin.
 
+<img src="images/panel-refresh-intro.png" alt="Panel Calibrator intro screen showing stock refresh rate, 10 to 150 Hz test range, and button controls" width="480">
+
 ## Step 2: Judge each test rate
 
 The tool uses a binary search to find your highest clean rate between stock and 150 Hz, then your lowest clean rate between 10 Hz and stock.
 
 Every step shows two test zones on the screen:
+
+<img src="images/panel-refresh-test.png" alt="Panel Calibrator active test screen with gliding white bar, solid gray patch, countdown bar, and controls" width="480">
 
 1. **White gliding bar on a dark track.** Watch for steady motion with no tearing, jumping, or horizontal lines.
 2. **Solid gray patch labeled `NO FLICKER - NO SHIMMER`.** Watch for a flat, steady gray with no visible flicker, shimmer, stripes, brightness shift, or tint change.
@@ -56,6 +60,8 @@ Before changing the refresh rate, BaseOS arms a 7-second timer inside the kernel
 ## Step 3: Share your results
 
 When both phases finish, BaseOS saves two files to the root of your active SD card:
+
+<img src="images/panel-refresh-saved.png" alt="Calibration Saved summary screen showing clean lower and upper limits and output file location" width="480">
 
 - `baseos-panel-limits-<model>-<timestamp>.json`
 - `baseos-panel-limits-<model>-<timestamp>.txt`
