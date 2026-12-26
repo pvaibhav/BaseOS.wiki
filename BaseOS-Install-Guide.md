@@ -13,74 +13,40 @@ Flashing erases the whole card. Back up anything you want to keep first.
 3. Select the SD card and write the image. Skip OS customisation if asked, and let write verification finish.
 4. Safely eject the card, put it in **TF1**, and power on the handheld.
 
-BaseOS expands to fill the card. When you see **ADD FRONTEND TO SD CARD**, follow the steps for [NextUI](#how-to-install-nextui), [spruceOS](#how-to-install-spruceos), or [Slot](#how-to-install-slot).
+BaseOS expands to fill the card. When you see **ADD FRONTEND TO SD CARD**, hold POWER to shut down.
 
 ## Choose a 1-card or 2-card setup
 
-BaseOS stays on TF1. Your frontend, games and saves can use TF1's visible `BASEOS` partition or a separate TF2 card.
+BaseOS stays on **TF1**. Your **frontend card** holds your frontend, games and saves.
 
-### 2-card setup
+- **One card:** Open TF1’s `BASEOS` volume on your computer. Leave TF2 empty.
+- **Two cards:** Use a separate card in TF2. If you need to format it, choose FAT32 with a Master Boot Record (MBR) partition table. Formatting erases the card.
 
-Format a separate TF2 card as **FAT32** for compatibility with all three frontends. NextUI also supports exFAT. Formatting erases that card.
+BaseOS checks TF2 first. Use one frontend per card and power off before swapping cards.
 
-Copy your chosen frontend onto TF2 using the steps below. Safely eject it, insert both cards and power on.
+## Install a frontend
 
-Use one frontend per card. With the handheld powered off, you can swap frontend cards in TF2 while keeping BaseOS on TF1.
+Follow one guide below. **Skip any steps to flash BaseOS or format TF1.** Some guides call TF1 and TF2 “SD1” and “SD2”.
 
-### 1-card setup
+- **[NextUI](#how-to-install-nextui)** — Use the instructions below to skip the stock OS setup.
+- **[Slot](https://slot-cfw.fyi/installing/)** — Choose your card setup and start at “Download the latest release”.
+- **[spruceOS](https://github.com/spruceUI/spruceOS/wiki/01.-Installation-Instructions)** — Use the installer only on TF2. For one card, manually extract the full release to the `BASEOS` volume, including hidden folders.
+- **[pocket-ui](https://pocketui.xyz/install.html#baseos-h700)** — Under “Already running BaseOS?”, extract the **Drop-in card ZIP** to the root of your frontend card. Skip the full images and offline update ZIP.
+- **[plorpOS](https://github.com/thwonp/plorpOS/blob/main/docs/install-h700.md)** — Start at “One card” or step 2 for two cards.
+- **[omega-zero](https://oauramos.github.io/omega-zero/#install)** — Copy the contents of the extracted folder to the card root.
+- **[Start-UI](https://github.com/plutoncas-spec/Start-UI#first-installation)** — RG34XX only. Start at step 2 with the `-base.zip` package.
 
-1. At **ADD FRONTEND TO SD CARD**, hold POWER to shut down the handheld.
-2. Insert the BaseOS card into your computer and open its `BASEOS` volume.
-3. Copy your chosen frontend to that volume using the steps below. **Do not format or reflash TF1.**
-4. Safely eject the card, put it back in TF1 and power on. Leave TF2 empty.
+After copying the files, safely eject the card, put it back in the handheld and power on.
 
-A usable TF2 card takes priority over TF1's `BASEOS` volume. In every step below, "frontend card" means TF2 for a two-card setup or the `BASEOS` volume for a one-card setup.
+### How to install NextUI?
 
-## How to install NextUI?
+Use official NextUI v6.15.0 or later. Skip the `dmenu.bin` and theme changes in [NextUI’s Anbernic instructions](https://nextui.loveretro.games/getting-started/installation/#anbernic-rg-xx-h700-devices). Those steps are for the stock OS.
 
-**Official NextUI v6.15.0 and later support Anbernic H700 devices natively.** You no longer need a separate H700 fork or custom build.
+1. [Download NextUI](https://github.com/LoveRetro/NextUI/releases/latest). Choose `-base.zip` for a normal install or `-all.zip` for extra emulators and tools.
+2. Extract the outer archive on your computer. Copy its contents to the root of your frontend card. **Leave `MinUI.zip` zipped.**
+3. Safely eject the card, insert it into the handheld and power on. Let the installer finish. If the handheld shuts down afterwards, power it on again.
 
-1. [Download the latest official NextUI release](https://github.com/LoveRetro/NextUI/releases/latest). Choose the archive ending in `-base.zip`, or `-all.zip` if you want the extra emulator and tool folders. `-extras.zip` alone is not a full installation.
-2. Extract the outer archive on your computer.
-3. Copy its contents directly to the root of your frontend card. Keep the enclosed **`MinUI.zip` zipped**.
-4. Safely eject the card, insert it into the handheld and power on.
-
-BaseOS runs the installer and starts NextUI. Let installation finish without switching off. If the handheld shuts down afterwards, power it on again.
-
-On BaseOS, skip the stock-OS `dmenu.bin` and theme changes in the [official NextUI installation guide](https://nextui.loveretro.games/getting-started/installation/). Do not reformat an existing BaseOS TF1 card.
-
-To update NextUI, copy `MinUI.zip` from the new release to your frontend card's root and restart. See [NextUI's update instructions](https://nextui.loveretro.games/getting-started/updating/).
-
-## How to install spruceOS?
-
-### Using the installer
-
-The [spruceOS Installer](https://github.com/spruceUI/spruceOS-Installer/releases/latest) can install spruceOS on a separate **TF2** card. Its **TF1 Image** tab can also flash BaseOS onto a new TF1 card.
-
-If BaseOS is already installed, skip the TF1 image step and install spruceOS onto TF2 only. Formatting your existing TF1 card would erase BaseOS and its contents.
-
-### Installing manually
-
-1. [Download the latest spruceOS release](https://github.com/spruceUI/spruceOS/releases/latest). Choose the full `spruceV<version>.7z` archive, not an OTA patch.
-2. Extract it on your computer using [7-Zip](https://www.7-zip.org/) or another compatible extractor.
-3. Copy **all extracted contents** to your frontend card's root, including hidden folders such as `.system` and `.tmp_update`. You should have `spruce/scripts/runtime.sh` on the card.
-4. Safely eject the card, insert it into the handheld and power on.
-
-Use a separate frontend card rather than copying spruceOS over NextUI or Slot. For updates and installer details, follow the [spruceOS installation guide](https://github.com/spruceUI/spruceOS/wiki/01.-Installation-Instructions).
-
-## How to install Slot?
-
-Slot plays Game Boy, Game Boy Color and Game Boy Advance games. Check its [supported devices](https://github.com/BrandonKowalski/slot#supported-devices). BaseOS starts it directly, so you do not need to flash AGS-102 onto your BaseOS card.
-
-For RetroAchievements, cheats and a few extra goodies, try [my Slot fork](https://github.com/pvaibhav/slot).
-
-1. [Download the latest Slot release](https://github.com/BrandonKowalski/slot/releases/latest). Choose `slot-<version>-h700.zip`.
-2. Extract it, then copy the **contents** of the extracted `slot-<version>` folder to your frontend card's root. The card should contain `System/slot`, alongside `Games/`, `BIOS/` and the release's other folders.
-3. Put unzipped games in `Games/GB/`, `Games/GBC/` or `Games/GBA/`. Slot does not read zipped ROMs.
-4. Optional BIOS files go in `BIOS/` as `gb_bios.bin`, `gbc_bios.bin` or `gba_bios.bin`.
-5. Safely eject the card, insert it into the handheld and power on.
-
-To update Slot, replace `System/` with that folder from the new release. Keep your games, saves and configuration folders. See the [current Slot guide](https://slot-cfw.fyi) for controls and features.
+To [update NextUI](https://nextui.loveretro.games/getting-started/updating/), copy the new `MinUI.zip` to the root of your frontend card and restart.
 
 ## Frequently asked questions (FAQ)
 
